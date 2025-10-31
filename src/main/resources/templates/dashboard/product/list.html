@@ -63,18 +63,18 @@
                     <nav aria-label="Page navigation example">
                         <ul class="pagination">
                             <li class="page-item" th:classappend="${!page.hasPrevious() ? 'disabled' : ''}">
-                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1})}"
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1},pageSize=${page.size})}"
                                    aria-label="Previous">Anterior </a>
                             </li>
                             <li class="page-item" th:if="${page.hasPrevious()}">
-                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1})}"
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1},pageSize=${page.size})}"
                                    th:text="${page.number}"></a></li>
                             <li class="page-item"><a class="page-link active" href="#" th:text="${page.number + 1}"></a>
                             </li>
                             <li class="page-item" th:if="${page.hasNext()}">
-                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1})}" th:text="${page.number + 2}"></a></li>
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1},pageSize=${page.size})}" th:text="${page.number + 2}"></a></li>
                             <li class="page-item" th:classappend="${!page.hasNext() ? 'disabled' : ''}">
-                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1})}"
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1},pageSize=${page.size})}"
                                    aria-label="Next">Próxima</a>
                             </li>
                         </ul>
