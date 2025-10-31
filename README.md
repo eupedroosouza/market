@@ -10,7 +10,8 @@ O projeto consiste em criar uma loja de produtos digitais (ex: e-book, plugins, 
 - Docker
 
 ##### Produto
-Estrutura de: id, nome, descrição, imagem, preço.\
+~~Estrutura de: id, nome, descrição, imagem, preço.\~~
+Estrutura de: id, nome, descrição, imagem, preço, ativado.\
 O produto poderá ser acessado via produto/{id} (não optarei ao uso de um slug neste caso).\
 Deve haver algoritmos de busca de produtos na página principal.
 

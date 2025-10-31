@@ -1,0 +1,114 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="row">
+            <div class="col">
+                <h4>Lista de Produtos</h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col d-flex  justify-content-end">
+                <a class="btn btn-primary" th:href="@{~/dashboard/product/new/}"><i class="fa-solid fa-plus"></i>
+                    Novo</a>
+            </div>
+        </div>
+        <div class="row p-0 m-0 mt-2 mb-2">
+            <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+        </div>
+        <div class="row pt-2">
+            <div class="row p-0">
+                <div class="col p-0">
+                    <table class="table table-hover table-striped table-bordered align-middle">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="text-center">#</th>
+                            <th scope="col" class="col-7">Nome</th>
+                            <th scope="col" class="text-center">Preço</th>
+                            <th scope="col" class="text-center">Ações</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                        <tr th:if="${page.numberOfElements == 0}">
+                            <td colspan="4" class="text-center fw-light">
+                                Não há produtos, clique em <span class="fw-bold"><i
+                                    class="fa-solid fa-plus"></i> Novo</span> para criar produtos.
+                            </td>
+                        </tr>
+
+                        <tr th:each="product : ${page}">
+                            <th scope="row" class="text-center" th:text="${product.id}"></th>
+                            <td th:text="${product.name}"></td>
+                            <td class="text-center">R$ <span th:text="${product.price}"></span></td>
+                            <td class="text-center">
+                                <a class="btn btn-success" th:href="@{'~/dashboard/product/edit/' + ${product.id}}"><i
+                                        class="fa-solid fa-magnifying-glass"></i></a>
+                                <a target="_blank" rel="noopener noreferrer" class="btn btn-primary"
+                                   th:href="@{'~/product/' + ${product.id}}">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row p-0 ">
+                <div class="col p-0 d-flex justify-content-center">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item" th:classappend="${!page.hasPrevious() ? 'disabled' : ''}">
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1})}"
+                                   aria-label="Previous">Anterior </a>
+                            </li>
+                            <li class="page-item" th:if="${page.hasPrevious()}">
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number - 1})}"
+                                   th:text="${page.number}"></a></li>
+                            <li class="page-item"><a class="page-link active" href="#" th:text="${page.number + 1}"></a>
+                            </li>
+                            <li class="page-item" th:if="${page.hasNext()}">
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1})}" th:text="${page.number + 2}"></a></li>
+                            <li class="page-item" th:classappend="${!page.hasNext() ? 'disabled' : ''}">
+                                <a class="page-link" th:href="@{~/dashboard/product/list(page=${page.number + 1})}"
+                                   aria-label="Next">Próxima</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="row pt-0">
+                <div class="col p-0 d-flex justify-content-center">
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary" type="button">Itens por página</button>
+
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                                    aria-expanded="false" th:text="${pageSize != -1 ? pageSize : 'Todos'}">
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/product/list(pageSize=20)}">20</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/product/list(pageSize=50)}">50</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/product/list(pageSize=100)}">100</a>
+                                </li>
+                                <li><a class="dropdown-item"
+                                       th:href="@{~/dashboard/product/list(pageSize=-1)}">Todos</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

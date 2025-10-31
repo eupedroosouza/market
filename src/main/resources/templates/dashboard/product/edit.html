@@ -1,0 +1,116 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/hugerte@1/hugerte.min.js"></script>
+    <script>
+        hugerte.init({
+            selector: 'textarea#descriptionInput',
+            skin: 'oxide-dark',
+            min_height: 300,
+            statusbar: false,
+            toolbar: 'undo redo styles bold italic alignleft aligncenter alignright outdent indent code'
+        });
+    </script>
+</head>
+<body>
+<main>
+    <div layout:fragment="content"  class="bg-dark-subtle p-5 border border-0 rounded">
+        <div class="row">
+            <div class="col">
+                <h4>Produto #<span th:text="${product.id}"></span></h4>
+                <a th:href="@{~/dashboard/product/list}"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lista de
+                    Produtos </a>
+            </div>
+        </div>
+
+        <div class="row pt-4">
+            <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+            <form method="post">
+                <div class="row">
+                    <div class="col">
+                        <div class="mb-3">
+                            <label for="nameInput" class="form-label">Nome do produto</label>
+                            <input type="text" max="300" class="form-control" id="nameInput" name="name"
+                                   aria-describedby="nameHelp" th:value="${product.name}">
+                            <div id="nameHelp" class="form-text">Max: 300 caracteres</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="descriptionInput" class="form-label">Descrição</label>
+                            <textarea id="descriptionInput" name="description"
+                                      th:text="${product.description}"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="col-4 mb-3">
+                        <div class="row">
+                            <div class="col">
+                                <label for="imageInput" class="form-label">Imagem</label><br>
+                                <input type="file" class="form-control" id="imageInput" name="image"
+                                       accept=".jpg,.jpeg,.png" aria-describedby="imageHelp">
+                                <div id="imageHelp" class="form-text">Tipos suportados: .jpg, .jpeg, .png</div>
+                            </div>
+                        </div>
+                        <div class="row mt-3">
+                            <div class="col d-flex">
+                                <img th:src="@{${product.image}}" class="img-thumbnail w-100 h-auto"  alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-2 col-sm-4">
+                        <label for="priceInput" class="form-label">Preço</label>
+                        <div class="input-group">
+                            <span class="input-group-text">R$</span>
+                            <input type="number" min="1" step="0.01" class="form-control"
+                                   name="price" aria-describedby="priceHelp" id="priceInput" th:value="${product.price}">
+                        </div>
+                        <div id="priceHelp" class="form-text">Min: R$ 1,00</div>
+                    </div>
+                    <div class="col-2 col-sm-5">
+                        <label class="form-label">Ativado</label>
+                        <br>
+                        <div class="btn-group" role="group">
+                            <input type="radio" class="btn-check" name="enabled" id="optionNo" autocomplete="off" th:checked="${not product.enabled}">
+                            <label class="btn btn-danger" for="optionNo">Não</label>
+
+                            <input type="radio" class="btn-check" name="enabled" id="optionYes" autocomplete="off" th:checked="${product.enabled}">
+                            <label class="btn btn-success" for="optionYes">Sim</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3 justify-content-center">
+                    <div class="col d-flex justify-content-start">
+                        <button type="button" class="btn btn-danger w-25 me-1"  data-bs-toggle="modal" data-bs-target="#deleteModal">Deletar</button>
+                        <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="deleteModalLabel">Deletar produto</h1>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        Você tem certeza que deseja deletar este produto?
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Voltar</button>
+                                        <a th:href="@{'~/dashboard/product/delete/' + ${product.id}}" class="btn btn-danger">Deletar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-25 ms-0">Salvar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

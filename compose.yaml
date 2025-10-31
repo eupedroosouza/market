@@ -12,6 +12,16 @@ services:
       - ./docker/mariadb/:/var/lib/mysql
     ports:
       - "3306:3306"
+  pma:
+    image: phpmyadmin
+    environment:
+      PMA_HOST: mariadb
+      PMA_USER: market
+      PMA_PASSWORD: market
+    networks:
+      default:
+    ports:
+      - "8082:80"
 
 networks:
   default:
