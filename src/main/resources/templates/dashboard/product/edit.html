@@ -29,7 +29,7 @@
         <div class="row pt-4">
             <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
             <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
                 <div class="row">
                     <div class="col">
                         <div class="mb-3">
@@ -50,13 +50,13 @@
                             <div class="col">
                                 <label for="imageInput" class="form-label">Imagem</label><br>
                                 <input type="file" class="form-control" id="imageInput" name="image"
-                                       accept=".jpg,.jpeg,.png" aria-describedby="imageHelp">
+                                       accept=".jpg,.jpeg,.png" aria-describedby="imageHelp" onchange="previewImage(event, 'productImage')">
                                 <div id="imageHelp" class="form-text">Tipos suportados: .jpg, .jpeg, .png</div>
                             </div>
                         </div>
                         <div class="row mt-3">
                             <div class="col d-flex">
-                                <img th:src="@{${product.image}}" class="img-thumbnail w-100 h-auto"  alt="">
+                                <img th:src="@{'~/upload/image/' + ${product.image}}" id="productImage" class="img-thumbnail w-100 h-auto" alt="">
                             </div>
                         </div>
                     </div>

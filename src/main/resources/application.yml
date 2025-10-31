@@ -7,3 +7,9 @@ spring:
     url: "jdbc:mariadb://localhost:3306/market"
   thymeleaf:
     cache: false # Only dev environment
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 10MB
+application:
+  upload-directory: ./uploads/

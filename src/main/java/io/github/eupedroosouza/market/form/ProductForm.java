@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
 
@@ -25,5 +26,8 @@ public class ProductForm {
     private String description;
 
     private boolean enabled;
+
+    @NotNull(message = "A imagem é obrigatória.")
+    private MultipartFile image;
 
 }

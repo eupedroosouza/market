@@ -4,6 +4,7 @@ import io.github.eupedroosouza.market.dto.CreateProductDTO;
 import io.github.eupedroosouza.market.form.ProductForm;
 import io.github.eupedroosouza.market.model.Product;
 import io.github.eupedroosouza.market.service.ProductService;
+import io.github.eupedroosouza.market.service.UploadService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -13,6 +14,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Optional;
 
@@ -22,6 +24,7 @@ import java.util.Optional;
 public class DashboardProductController {
 
     private final ProductService productService;
+    private final UploadService uploadService;
 
     @GetMapping("list")
     public String listProducts(Model model, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int pageSize) {
@@ -38,7 +41,7 @@ public class DashboardProductController {
 
     @PostMapping("new/")
     public String newProductPost(Model model,
-                                 @Valid @ModelAttribute ProductForm productForm,
+                                 @Valid @ModelAttribute ProductForm form,
                                  BindingResult result,
                                  RedirectAttributes redirectAttributes,
                                  @RequestParam HashMap<String, String> allParams) {
@@ -48,7 +51,23 @@ public class DashboardProductController {
             return "redirect:/dashboard/product/new/";
         }
 
-        CreateProductDTO createProductDTO = new CreateProductDTO(productForm.getName(), productForm.getDescription(), "?", productForm.getPrice());
+        if (form.getImage().isEmpty()) {
+            redirectAttributes.addFlashAttribute("form", allParams);
+            redirectAttributes.addFlashAttribute("error", "A imagem é obrigatória.");
+            return "redirect:/dashboard/product/new/";
+        }
+
+        String image;
+        try {
+            image = uploadService.saveImage(form.getImage());
+        } catch (Exception e) {
+            e.printStackTrace(System.err);
+            redirectAttributes.addFlashAttribute("form", allParams);
+            redirectAttributes.addFlashAttribute("error", "Erro interno do servidor.");
+            return "redirect:/dashboard/product/new/";
+        }
+
+        CreateProductDTO createProductDTO = new CreateProductDTO(form.getName(), form.getDescription(), image, form.getPrice());
         Product product = productService.createProduct(createProductDTO);
         redirectAttributes.addFlashAttribute("success", "Produto #" + product.getId() + " criado com sucesso");
         return String.format("redirect:/dashboard/product/edit/%d", product.getId());
@@ -86,9 +105,16 @@ public class DashboardProductController {
 
         product.setName(form.getName());
         product.setDescription(form.getDescription());
-        product.setImage("?");
         product.setPrice(form.getPrice());
         product.setEnabled(form.isEnabled());
+        if (!form.getImage().isEmpty()) {
+            try {
+                product.setImage(uploadService.saveImage(form.getImage()));
+            } catch (IOException e) {
+                redirectAttributes.addFlashAttribute("error", "Erro interno do servidor");
+                return redirect;
+            }
+        }
 
         productService.saveProduct(product);
 
