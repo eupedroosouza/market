@@ -1,0 +1,16 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    environment:
+      MARIADB_DATABASE: market
+      MARIADB_PASSWORD: market
+      MARIADB_USER: market
+      MARIADB_ROOT_PASSWORD: default
+    networks:
+      default:
+    ports:
+      - "3306:3306"
+
+networks:
+  default:
+    driver: bridge
