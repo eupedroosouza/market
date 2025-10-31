@@ -5,3 +5,5 @@ spring:
     username: market
     password: market
     url: "jdbc:mariadb://localhost:3306/market"
+  thymeleaf:
+    cache: false # Only dev environment
