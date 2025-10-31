@@ -9,9 +9,10 @@
         hugerte.init({
             selector: 'textarea#descriptionInput',
             skin: 'oxide-dark',
-            min_height: 300,
+            plugins: 'image code',
+            images_upload_handler: image_upload_handler,
             statusbar: false,
-            toolbar: 'undo redo styles bold italic alignleft aligncenter alignright outdent indent code'
+            toolbar: 'undo redo styles bold italic alignleft aligncenter alignright outdent indent code image'
         });
     </script>
 </head>
