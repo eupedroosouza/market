@@ -1,0 +1,59 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <title>Produtos</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col">
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Pesquisar" aria-label="Pesquisar"/>
+                <button class="btn btn-outline-success" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div th:each="product : ${page}" class="col">
+                <div class="card h-100 bg-dark-subtle ms-2 me-2 border rounded-4">
+                    <div class="w-100 ratio ratio-1x1">
+                        <img th:src="@{'~/upload/image/' + ${product.image}}" class="card-img-top rounded-top-4 w-100" alt="">
+                    </div>
+                    <div class="card-body min">
+                        <h5 class="card-title fw-semibold" th:text="${product.name}"></h5>
+                        <p class="card-text fw-bold fs-3">R$ <span th:text="${product.price}"></span></p>
+                        <div class="d-flex justify-content-center">
+                            <a class="btn btn-success w-100" th:href="@{'~/product/' + ${product.id}}">Ver mais</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <nav aria-label="Page navigation example" class="d-flex justify-content-center">
+            <ul class="pagination">
+                <li class="page-item" th:classappend="${!page.hasPrevious() ? 'disabled' : ''}">
+                    <a class="page-link" th:href="@{~/product/list(page=${page.number - 1},pageSize=${page.size})}"
+                       aria-label="Previous">Anterior </a>
+                </li>
+                <li class="page-item" th:if="${page.hasPrevious()}">
+                    <a class="page-link" th:href="@{~/product/list(page=${page.number - 1},pageSize=${page.size})}"
+                       th:text="${page.number}"></a></li>
+                <li class="page-item"><a class="page-link active" href="#" th:text="${page.number + 1}"></a>
+                </li>
+                <li class="page-item" th:if="${page.hasNext()}">
+                    <a class="page-link" th:href="@{~/product/list(page=${page.number + 1},pageSize=${page.size})}" th:text="${page.number + 2}"></a></li>
+                <li class="page-item" th:classappend="${!page.hasNext() ? 'disabled' : ''}">
+                    <a class="page-link" th:href="@{~/product/list(page=${page.number + 1},pageSize=${page.size})}"
+                       aria-label="Next">Próxima</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+</body>
+</html>

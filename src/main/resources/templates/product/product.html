@@ -1,0 +1,62 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragments/layout.html}">
+<head>
+    <title>Produto</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row">
+        <div class="col p-0">
+            <div class="card mb-3 w-100 rounded-4 bg-dark-subtle">
+                <div class="row g-0 ">
+                    <div class="col-md-5">
+                        <div class="ratio ratio-1x1">
+                            <img th:src="@{'~/upload/image/' + ${product.image}}" class="img-fluid rounded-start-4"
+                                 alt="">
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card-body d-flex flex-column h-100">
+                            <div class="row">
+                                <h3 class="card-title fw-bold" th:text="${product.name}"></h3>
+                            </div>
+                            <div class="row mt-1">
+                                <p class="card-text fw-bold fs-3">R$ <span th:text="${product.price}"></span></p>
+                            </div>
+                            <div class="row h-100 mt-4 mb-2">
+                                <div class="col  d-flex align-items-end">
+                                    <div class="me-2">
+                                        <a class="btn btn-primary"><i class="fa-solid fa-cart-shopping"></i> Adicionar ao
+                                            carrinho</a>
+                                    </div>
+                                    <div class="">
+                                        <a class="btn btn-success">Comprar agora</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col p-0">
+            <div class="card bg-dark-subtle rounded-4">
+                <div class="card-header">
+                    Detalhes do produto
+                </div>
+                <div class="card-body ">
+                    <div class="text-start w-100"
+                         th:utext="${product.description.isEmpty()} ? 'Não há informações adicionais.' : ${product.description}"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
