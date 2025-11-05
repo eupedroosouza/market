@@ -13,3 +13,4 @@ spring:
       max-request-size: 10MB
 application:
   upload-directory: ./uploads/
+  remember-me-key: EEE1Cd43jrjkmxLGrf2ziiktPWcriFYn00ge8PVXEUnfukvRflABORe5KQwPQdBYtylr1acgL8laPVYWHqnQgg==

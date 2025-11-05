@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="row">
+            <div class="col">
+                <h4>Criar administrador</h4>
+            </div>
+        </div>
+
+        <div class="row p-0 m-0 mt-2 mb-2">
+            <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+        </div>
+        <div class="row d-flex justify-content-center  bg-dark-subtle p-5 border rounded-4">
+            <div class="col-4">
+                <form class="d-flex flex-column gap-3" method="post" th:action="@{~/dashboard/admins/new}">
+                    <div>
+                        <label for="emailInput" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="emailInput" name="email">
+                    </div>
+                    <div>
+                        <label for="usernameInput" class="form-label">Usuário</label>
+                        <input type="text" class="form-control" id="usernameInput" name="username">
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="manager" name="manager">
+                        <label class="form-check-label" for="manager">Gerente</label>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <button type="submit" class="btn btn-success">Criar administrador</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{base.html}">
+<head>
+    <title>Login</title>
+</head>
+<body>
+<div class="container-fluid d-flex justify-content-center align-items-center min-vh-100">
+    <div class="bg-dark-subtle border p-5 rounded-2">
+        <div class="text-center p-3">
+            <span class="fw-bold fs-3"><i class="fa-solid fa-shop"></i> market</span>
+            <p class="fw-light">Painel de Administração</p>
+        </div>
+        <div th:if="${param.keySet().contains('error')}" class="alert alert-danger" role="alert">Usuário e/ou senha inválidos.</div>
+        <div th:if="${param.keySet().contains('logout')}" class="alert alert-success" role="alert">Você saiu com sucesso.</div>
+        <form method="post" th:action="@{~/dashboard/login}" class="d-flex flex-column gap-3">
+            <div>
+                <label for="usernameInput" class="form-label">Usuário</label>
+                <input type="text" class="form-control" id="usernameInput" name="username">
+            </div>
+            <div>
+                <label for="passwordInput" class="form-label">Senha</label>
+                <input type="password" class="form-control" id="passwordInput" name="password">
+            </div>
+            <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="remember-me" name="remember-me">
+                <label class="form-check-label" for="remember-me">Lembrar de mim</label>
+            </div>
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-primary">Autenticar-se</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

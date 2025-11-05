@@ -14,5 +14,6 @@ import java.nio.file.Path;
 public class ApplicationConfiguration {
 
     private Path uploadDirectory;
+    private String rememberMeKey;
 
 }

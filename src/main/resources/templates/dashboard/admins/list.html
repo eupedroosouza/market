@@ -1,0 +1,139 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+<body>
+
+<main>
+    <div layout:fragment="content">
+        <div class="row">
+            <div class="col">
+                <h4>Administradores</h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col d-flex justify-content-end">
+                <a class="btn btn-primary" th:href="@{~/dashboard/admins/new}"><i class="fa-solid fa-plus"></i>
+                    Novo</a>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col">
+                <div th:if="${success}" class="alert alert-success" role="alert" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger" role="alert" th:text="${error}"></div>
+            </div>
+
+        </div>
+        <div class="row pt-2">
+            <div class="row p-0">
+                <div class="col p-0">
+                    <table class="table table-hover table-striped table-bordered align-middle">
+                        <thead>
+                        <tr>
+                            <th scope="col" class="text-center">#</th>
+                            <th scope="col" class="">Usuário</th>
+                            <th scope="col" class="">Email</th>
+                            <th scope="col" class="col-1 text-center">Gerente</th>
+                            <th scope="col" class="col-1 text-center">Ações</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="admin : ${page}">
+                            <th scope="row" class="text-center" th:text="${admin.id}"></th>
+                            <td th:text="${admin.username}"></td>
+                            <td th:text="${admin.email}"></td>
+                            <td class="text-center" th:text="${admin.isManager() ? 'Sim' : 'Não'}"></td>
+                            <td class="text-center">
+                                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
+                                        th:attr="data-bs-target='#deleteModal'+${admin.id}">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+
+                                <!-- Modal -->
+                                <div class="modal fade" th:attr="id='deleteModal'+${admin.id}" tabindex="-1"
+                                     aria-labelledby="deleteModelLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h1 class="modal-title fs-5" id="deleteModelLabel">Exclusão de
+                                                    administador</h1>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body text-start">Você tem certeza que quer excluir o usuário "<span th:text="${admin.username}"></span>".
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                    Sair
+                                                </button>
+                                                <form method="post" th:action="@{'~/dashboard/admins/delete/' + ${admin.id}}">
+                                                    <button type="submit" class="btn btn-danger">Excluir</button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="row p-0 ">
+                <div class="col p-0 d-flex justify-content-center">
+                    <nav aria-label="Page navigation example">
+                        <ul class="pagination">
+                            <li class="page-item" th:classappend="${!page.hasPrevious() ? 'disabled' : ''}">
+                                <a class="page-link"
+                                   th:href="@{~/dashboard/admins/list(page=${page.number - 1},pageSize=${page.size})}"
+                                   aria-label="Previous">Anterior </a>
+                            </li>
+                            <li class="page-item" th:if="${page.hasPrevious()}">
+                                <a class="page-link"
+                                   th:href="@{~/dashboard/admins/list(page=${page.number - 1},pageSize=${page.size})}"
+                                   th:text="${page.number}"></a></li>
+                            <li class="page-item"><a class="page-link active" href="#" th:text="${page.number + 1}"></a>
+                            </li>
+                            <li class="page-item" th:if="${page.hasNext()}">
+                                <a class="page-link"
+                                   th:href="@{~/dashboard/admins/list(page=${page.number + 1},pageSize=${page.size})}"
+                                   th:text="${page.number + 2}"></a></li>
+                            <li class="page-item" th:classappend="${!page.hasNext() ? 'disabled' : ''}">
+                                <a class="page-link"
+                                   th:href="@{~/dashboard/admins/list(page=${page.number + 1},pageSize=${page.size})}"
+                                   aria-label="Next">Próxima</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="row pt-0">
+                <div class="col p-0 d-flex justify-content-center">
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary" type="button">Itens por página</button>
+
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                                    aria-expanded="false" th:text="${pageSize != -1 ? pageSize : 'Todos'}">
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/admins/list(pageSize=20)}">20</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/admins/list(pageSize=50)}">50</a>
+                                </li>
+                                <li><a class="dropdown-item" th:href="@{~/dashboard/admins/list(pageSize=100)}">100</a>
+                                </li>
+                                <li><a class="dropdown-item"
+                                       th:href="@{~/dashboard/admins/list(pageSize=-1)}">Todos</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

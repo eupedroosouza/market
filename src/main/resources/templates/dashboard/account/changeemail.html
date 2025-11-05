@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="row">
+            <div class="col">
+                <h4>Minha conta - troca de senha</h4>
+            </div>
+        </div>
+        <div class="row bg-dark-subtle border rounded-4 d-flex flex-column">
+            <div class="col ">
+                <div th:if="${success}" class="alert alert-success m-3" role="alert" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger m-3" role="alert" th:text="${error}"></div>
+            </div>
+            <div class="col-5 p-4">
+                <form method="post" th:action="@{~/dashboard/account/changeemail}">
+                    <div class="mb-3">
+                        <label for="actualPasswordInput" class="form-label">Email atual</label>
+                        <input type="email" class="form-control" id="actualPasswordInput" name="actualPassword" disabled th:value="${admin.email}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label">Nova email</label>
+                        <input type="email" class="form-control" id="emailInput" name="email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmEmailInput" class="form-label">Confirmar novo email</label>
+                        <input type="email" class="form-control" id="confirmEmailInput" name="confirmEmail">
+                    </div>
+                    <div class="col">
+                        <a class="btn btn-secondary" th:href="@{~/dashboard/account}">Voltar</a>
+                        <button type="submit" class="btn btn-primary">Trocar e-mail</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

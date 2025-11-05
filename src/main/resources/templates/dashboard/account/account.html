@@ -1,0 +1,36 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="row">
+            <div class="col">
+                <h4>Minha conta</h4>
+            </div>
+        </div>
+        <div class="row bg-dark-subtle border rounded-4">
+            <div class="col-5 p-4">
+                <div class="mb-3">
+                    <label for="usernameInput" class="form-label">Usuário</label>
+                    <input type="text" class="form-control" id="usernameInput" th:value="${admin.username}" disabled>
+                </div>
+                <div class="mb-3">
+                    <label for="emailInput" class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="emailInput" th:value="${admin.email}" disabled>
+                </div>
+                <div class="col">
+                    <a class="btn btn-success"  th:href="@{~/dashboard/account/changeemail}">Mudar e-mail</a>
+                    <a class="btn btn-primary" th:href="@{~/dashboard/account/changepass}">Trocar senha</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{dashboard/fragments/layout.html}">
+
+<body>
+
+<main>
+    <div layout:fragment="content">
+
+        <div class="row">
+            <div class="col">
+                <h4>Minha conta - troca de senha</h4>
+            </div>
+        </div>
+        <div class="row bg-dark-subtle border rounded-4 d-flex flex-column">
+            <div class="col ">
+                <div th:if="${success}" class="alert alert-success m-3" role="alert" th:text="${success}"></div>
+                <div th:if="${error}" class="alert alert-danger m-3" role="alert" th:text="${error}"></div>
+            </div>
+            <div class="col-5 p-4">
+                <form method="post" th:action="@{~/dashboard/account/changepass}">
+                    <div class="mb-3">
+                        <label for="actualPasswordInput" class="form-label">Senha atual</label>
+                        <input type="password" class="form-control" id="actualPasswordInput" name="actualPassword">
+                    </div>
+                    <div class="mb-3">
+                        <label for="passwordInput" class="form-label">Nova senha</label>
+                        <input type="password" class="form-control" id="passwordInput" name="password">
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmPasswordInput" class="form-label">Confirmar nova senha</label>
+                        <input type="password" class="form-control" id="confirmPasswordInput" name="confirmPassword">
+                    </div>
+                    <div class="col">
+                        <a class="btn btn-secondary" th:href="@{~/dashboard/account}">Voltar</a>
+                        <button type="submit" class="btn btn-primary">Trocar senha</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>
