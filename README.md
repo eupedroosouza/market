@@ -10,7 +10,6 @@ O projeto consiste em criar uma loja de produtos digitais (ex: e-book, plugins, 
 - Docker
 
 ##### Produto
-~~Estrutura de: id, nome, descrição, imagem, preço.\~~
 Estrutura de: id, nome, descrição, imagem, preço, ativado.\
 O produto poderá ser acessado via produto/{id} (não optarei ao uso de um slug neste caso).\
 Deve haver algoritmos de busca de produtos na página principal.
@@ -21,7 +20,7 @@ O usuário deve conter uma ficha de cadastro contendo e-mail e senha além de in
 
 
 ##### Administrador
-Estrutura: id, usuario, email, senha, mestre (booleano).\
+Estrutura: id, usuario, email, senha, gerente (booleano).\
 As contas de administração devem ser separadas dos usuários finais, devem possuir um nome de usuario, email e senha.\
 O acesso as configurações da loja só pode ser feito com contas de administração "mestres".\
 Na primeira inicialização o servidor deve dar conta de criar uma conta de administrador mestre.
